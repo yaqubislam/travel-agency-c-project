@@ -32,11 +32,11 @@ struct Booking {
 };
 /* ---------- 2. Predefined Data (Global Arrays) ---------- */
 struct Package packages[5] = {
-    {1, "Cox's Bazar",  7, 5000, "10:00 PM"},
-    {2, "Rangamati",    4, 4500, "10:30 PM"},
-    {3, "Sajek    ",    5, 3500, "5:30 PM"},
-    {4, "Saint Martin", 5, 6000, "5:00 PM"},
-    {5, "Sreemangal",   4, 4000, "11:30 PM"}
+    {1, "Cox's Bazar",  7, 5000, "10:00 PM (Via Bus)"},
+    {2, "Rangamati",    4, 4500, "10:30 PM (Via Bus)"},
+    {3, "Sajek    ",    5, 3500, "5:30 PM (Via Bus)"},
+    {4, "Saint Martin", 5, 6000, "5:00 PM (Via Bus)"},
+    {5, "Sreemangal",   4, 4000, "11:30 PM (Via Bus)"}
 };
 
 struct Group groups[4] = {
@@ -75,12 +75,12 @@ void bookPackage() {
                packages[i].id, packages[i].destination,
                packages[i].days, packages[i].price);
     }
-    printf("Includes: 4-star hotel, Breakfast, Snacks, Lunch, Dinner\n");
+    printf("Includes: 4-star hotel, Breakfast, Snacks, Lunch, Dinner .\n");
 
     printf("Select Package (1-5): ");
     scanf("%d", &package_choice);
     if (package_choice < 1 || package_choice > 5) {
-        printf("Invalid package number!\n");
+        printf("\nInvalid package number!\n");
         return;
     }
 
@@ -95,7 +95,7 @@ void bookPackage() {
     printf("Select Group (1-4): ");
     scanf("%d", &group_choice);
     if (group_choice < 1 || group_choice > 4) {
-        printf("Invalid group number!\n");
+        printf("\nInvalid group number!\n");
         return;
     }
 
@@ -125,7 +125,7 @@ void checkoutBooking() {
     scanf("%s", booking_information.phone);
 
     if (checkPhone(booking_information.phone) == 0) {
-        printf("Invalid phone number! Must be 11 digits starting with 01.\n");
+        printf("\nInvalid phone number! Must be 11 digits starting with 01.\n");
         return;
     }
 
@@ -162,7 +162,7 @@ void checkoutBooking() {
     /* Save booking to file */
     fp = fopen("bookings.txt", "a");
     if (fp == NULL) {
-        printf("Error saving booking!\n");
+        printf("\nError saving booking!\n");
         return;
     }
     fprintf(fp, "%d %s %s %d %d %f %f %f %f %s\n",
@@ -188,7 +188,7 @@ void checkoutBooking() {
     printf("Reporting Time    : %s\n", packages[booking_information.pkgIndex].time);
     printf("----------------------------------------\n");
     printf("Please pay at our office counter minimum 3 days before departure.\n");
-    printf("NOTE: If payment is not completed at least 3 days before the scheduled\n       departure date, the booking will be automatically cancelled.\n");
+    printf("\nNOTE: If payment is not completed at least 3 days before the scheduled\n       departure date, the booking will be automatically cancelled.\n");
     printf("========================================\n");
 
     /* Reset selection after checkout */
@@ -225,7 +225,7 @@ void myBookings() {
     }
 
     if (found == 0) {
-        printf("You have no bookings yet.\n");
+        printf("\nYou have no bookings yet.\n");
     }
 }
 
@@ -250,9 +250,9 @@ void userDashboard() {
         } else if (choice == 3) {
             myBookings();
         } else if (choice == 4) {
-            printf("Logged out successfully.\n");
+            printf("\nLogged out successfully.\n");
         } else {
-            printf("Invalid choice! Try again.\n");
+            printf("\nInvalid choice! Try again.\n");
         }
     }
 }
@@ -260,16 +260,16 @@ void userDashboard() {
 void signUp() {
     struct User input, saved;
     printf("\n--- SIGN UP ---\n");
-    printf("Enter username (no spaces): ");
+    printf("Enter username(without spaces): ");
     scanf("%s", input.username);
-    printf("Enter password (no spaces): ");
+    printf("Enter password : ");
     scanf("%s", input.password);
     /* Check if username already exists in users.txt */
     FILE *fp = fopen("users.txt", "r");
     if (fp != NULL) {
         while (fscanf(fp, "%s %s", saved.username, saved.password) == 2) {
             if (strcmp(saved.username, input.username) == 0) {
-                printf("Username already exists! Choose another one.\n");
+                printf("\nUsername already exists! Choose another one.\n");
                 fclose(fp);
                 return;
             }
@@ -286,7 +286,7 @@ void signUp() {
     fprintf(fp, "%s %s\n", input.username, input.password);
     fclose(fp);
 
-    printf("Registration successful! Please log in.\n");
+    printf("\nRegistration successful! Please log in.\n");
 }
 
 void loginUser() {
@@ -313,10 +313,10 @@ void loginUser() {
 
     if (found == 1) {
         strcpy(currentUser, input.username);
-        printf("Login successful! Welcome, %s.\n", currentUser);
+        printf("\nLogin successful! Welcome, %s.\n", currentUser);
         userDashboard();
     } else {
-        printf("Incorrect username or password.\n");
+        printf("\nIncorrect username or password.\n");
     }
 }
 
@@ -327,7 +327,7 @@ int main() {
 
     while (choice != 3) {
         printf("\n================================\n");
-        printf("          TRAVEL AGENCY\n");
+        printf("    NINE-ELEVEN TRAVEL AGENCY\n");
         printf("================================\n");
         printf("1. Sign Up\n");
         printf("2. Log In\n");
@@ -340,9 +340,9 @@ int main() {
         } else if (choice == 2) {
             loginUser();
         } else if (choice == 3) {
-            printf("Thank you for using our system. Goodbye!\n");
+            printf("\nThank you for using our system. Goodbye!\n");
         } else {
-            printf("Invalid choice! Please try again.\n");
+            printf("\nInvalid choice! Please try again.\n");
         }
     }
 
